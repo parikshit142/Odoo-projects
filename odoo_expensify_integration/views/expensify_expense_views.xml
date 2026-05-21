@@ -1,0 +1,61 @@
+<odoo>
+
+    <!-- TREE VIEW -->
+<!--    <record id="view_expensify_expense_tree" model="ir.ui.view">-->
+<!--        <field name="name">expensify.expense.list</field>-->
+<!--        <field name="model">expensify.expense</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <list string="Expensify Expenses">-->
+<!--&lt;!&ndash;                <field name="transaction_date"/>&ndash;&gt;-->
+<!--                <field name="batch_id"/>-->
+<!--                <field name="transaction_id"/>-->
+<!--                <field name="merchant"/>-->
+<!--                <field name="gl_category"/>-->
+<!--                <field name="workspace"/>-->
+<!--                <field name="department"/>-->
+<!--                <field name="amount"/>-->
+<!--                <field name="state"/>-->
+<!--                <field name="journal_entry_id"/>-->
+<!--            </list>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--    &lt;!&ndash; FORM VIEW &ndash;&gt;-->
+<!--    <record id="view_expensify_expense_form" model="ir.ui.view">-->
+<!--        <field name="name">expensify.expense.form</field>-->
+<!--        <field name="model">expensify.expense</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <form>-->
+<!--                <sheet>-->
+<!--                    <group>-->
+<!--                        <field name="transaction_id"/>-->
+<!--                        <field name="report_id"/>-->
+<!--&lt;!&ndash;                        <field name="transaction_date"/>&ndash;&gt;-->
+<!--                        <field name="merchant"/>-->
+<!--                        <field name="gl_category"/>-->
+<!--                        <field name="amount"/>-->
+<!--                        <field name="state"/>-->
+<!--                        <field name="journal_entry_id"/>-->
+<!--                    </group>-->
+<!--                </sheet>-->
+<!--            </form>-->
+<!--        </field>-->
+<!--    </record>-->
+
+    <!-- ACTION -->
+<!--    <record id="action_expensify_expense" model="ir.actions.act_window">-->
+<!--        <field name="name">Expensify Expenses</field>-->
+<!--        <field name="res_model">expensify.expense</field>-->
+<!--        <field name="view_mode">list,form</field>-->
+<!--    </record>-->
+
+    <!-- MENU -->
+    <menuitem id="menu_expensify_root" name="Expensify"/>
+
+<!--    <menuitem-->
+<!--        id="menu_expensify_expenses"-->
+<!--        name="Expenses Item"-->
+<!--        parent="menu_expensify_root"-->
+<!--        action="action_expensify_expense"/>-->
+
+</odoo>

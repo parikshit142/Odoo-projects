@@ -1,0 +1,35 @@
+
+<odoo>
+    <record id="view_expensify_sync_wizard_form" model="ir.ui.view">
+        <field name="name">expensify.manual.sync.form</field>
+        <field name="model">expensify.manual.sync</field>
+        <field name="arch" type="xml">
+            <form string="Manual Expensify Sync">
+                <group>
+                    <field name="config_id"/>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                </group>
+                <footer>
+                    <button string="Sync" type="object" name="action_sync" class="oe_highlight"/>
+                    <button string="Cancel" class="oe_link" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_expensify_sync_wizard" model="ir.actions.act_window">
+        <field name="name">Manual Expensify Sync</field>
+        <field name="res_model">expensify.manual.sync</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+<!--    <menuitem id="menu_expensify"-->
+<!--              name="Manual Syncronization"-->
+<!--              parent="menu_expensify_root"-->
+<!--              action="action_expensify_sync_wizard"/>-->
+</odoo>
+
+
+

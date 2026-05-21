@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_expensify_credentials_tree" model="ir.ui.view">
+        <field name="name">expensify.credentials.list</field>
+        <field name="model">expensify.integration.config</field>
+        <field name="arch" type="xml">
+            <list string="Expensify Credentials">
+                <field name="email"/>
+                <field name="password" password="True"/>
+                <field name="report"/>
+                <field name="partnerUserID"/>
+                <field name="partnerUserSecret"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_expensify_config_form" model="ir.ui.view">
+        <field name="name">expensify.config.form</field>
+        <field name="model">expensify.integration.config</field>
+        <field name="arch" type="xml">
+            <form string="Expensify Login">
+                <sheet>
+                    <group>
+                        <field name="email" required="1"/>
+                        <field name="password" required="1"/>
+                        <field name="report" required="1"/>
+                        <field name="partnerUserID"/>
+                        <field name="partnerUserSecret"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_expensify_login" model="ir.actions.act_window">
+        <field name="name">Expensify Login</field>
+        <field name="res_model">expensify.integration.config</field>
+        <field name="view_mode">list,form</field>
+        </record>
+
+    <record id="view_brex_credentials_tree" model="ir.ui.view">
+        <field name="name">brex.credentials.list</field>
+        <field name="model">brex.integration.config</field>
+        <field name="arch" type="xml">
+            <list string="Brex Credentials">
+                <field name="email"/>
+                <field name="password" password="True"/>
+                <field name = "token" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_brex_config_form" model="ir.ui.view">
+        <field name="name">brex.config.form</field>
+        <field name="model">brex.integration.config</field>
+        <field name="arch" type="xml">
+            <form string="Brex Login">
+                <sheet>
+                    <group>
+                        <field name="email" required="1"/>
+                        <field name="password" required="1"/>
+                        <field name = "token" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_brex_login" model="ir.actions.act_window">
+        <field name="name">Brex Login</field>
+        <field name="res_model">brex.integration.config</field>
+        <field name="view_mode">list,form</field>
+        </record>
+
+    <menuitem id="menu_expensify_root" name="Integration" sequence="10" web_icon="odoo_expensify_integration,static/description/icon.png"/>
+
+<!--    <menuitem id="menu_config_parent"-->
+<!--              name="Configuration"-->
+<!--              parent="menu_expensify_root"/>-->
+
+<!--    <menuitem id="menu_expensify_config"-->
+<!--              name="Expensify Integration"-->
+<!--              parent="menu_config_parent"-->
+<!--              action="action_expensify_login"-->
+<!--              sequence="1"/>-->
+
+<!--    <menuitem id="menu_brex_config"-->
+<!--              name="Brex"-->
+<!--              parent="menu_config_parent"-->
+<!--              action="action_brex_login"-->
+<!--              sequence="2"/>-->
+
+</odoo>
