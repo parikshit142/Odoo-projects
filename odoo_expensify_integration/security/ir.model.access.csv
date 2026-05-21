@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_expensify_config_user,access_expensify_config_user,model_expensify_integration_config,base.group_user,1,1,1,1
+access_expensify_working_user,access_expensify_working_user,model_expensify_working,base.group_user,1,1,1,1
+access_expensify_manual_sync_user,access_expensify_manual_sync_user,model_expensify_manual_sync,base.group_user,1,1,1,1
+access_expensify_account_mapping_user,expensify.account.mapping user,model_expensify_account_mapping,base.group_user,1,1,1,1
+access_expensify_expense_user,expensify.expense user,model_expensify_expense,base.group_user,1,1,1,0
+access_expensify_batch_user,expensify.batch user,model_expensify_batch,base.group_user,1,1,1,1
+access_expensify_workspaces,expensify_workspaces,model_expensify_workspaces,base.group_user,1,1,1,1
+access_expensify_failed_expense_manager,access_expensify_failed_expense_manager,model_expensify_failed_expense,,1,1,1,1
+
+
+

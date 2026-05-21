@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Tree View -->
+    <record id="view_expensify_workspaces_tree" model="ir.ui.view">
+        <field name="name">expensify.workspaces.tree</field>
+        <field name="model">expensify.workspaces</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="company_id"/>
+                <field name="policy"/>
+                <field name="Workspace"/>
+            </list>
+        </field>
+    </record>
+
+
+        <!-- Form View -->
+    <record id="view_expensify_workspaces_form" model="ir.ui.view">
+        <field name="name">expensify.workspaces.form</field>
+        <field name="model">expensify.workspaces</field>
+        <field name="arch" type="xml">
+            <form string="Expensify Workspace">
+                <sheet>
+                    <group>
+                        <field name="company_id"/>
+                        <field name="policy"/>
+                        <field name="Workspace"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+        <!-- Window Action -->
+    <record id="action_expensify_workspaces" model="ir.actions.act_window">
+        <field name="name">Expensify Workspaces</field>
+        <field name="res_model">expensify.workspaces</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!-- Workspaces Menu -->
+    <menuitem
+        id="menu_expensify_workspaces"
+        name="Expensify Workspaces"
+        parent="menu_expensify_root"
+        action="action_expensify_workspaces"
+        sequence="20"
+    />
+
+</odoo>

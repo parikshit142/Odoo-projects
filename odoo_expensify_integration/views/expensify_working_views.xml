@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+
+    <record id="view_expensify_batch_tree" model="ir.ui.view">
+        <field name="name">expensify.batch.list</field>
+        <field name="model">expensify.batch</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_expensify_batch_form" model="ir.ui.view">
+        <field name="name">expensify.batch.form</field>
+        <field name="model">expensify.batch</field>
+        <field name="arch" type="xml">
+            <form string="Expensify Batch">
+                <header>
+                    <button name="action_post_jurnol"
+                            string="Post Journal"
+                            type="object"
+                            class="oe_highlight"
+                            icon="fa-book"
+                            invisible='state !="draft"'
+                            confirm="Are you sure you want to post Journal?"/>
+                    <field name="state" widget="statusbar"/>
+
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name" readonly="1" force_save='1'/>
+                        <field name="start_date" readonly="1" force_save='1'/>
+                        <field name="end_date" readonly="1" force_save='1'/>
+                        <field name="state" readonly="1" force_save='1'/>
+                    </group>
+
+
+                    <notebook>
+                        <page string="Expenses">
+                            <field name="expense_ids" force_save="1">
+                                <list>
+                                    <field name="transaction_id"/>
+                                    <field name="report_id"/>
+                                    <field name="gl_account_id" string="GL Account"
+                                           options="{'no_create': True, 'no_open': False}"/>
+                                    <field name="department_id" string="Department" options="{'no_create': True}"/>
+                                        <field name="report_status"/>
+                                    <field name="workspace"/>
+                                    <field name="merchant"/>
+                                    <field name="report_status"/>
+                                    <field name="approval_date"/>
+                                    <field name="reimbursement_date"/>
+                                    <field name="amount"/>
+                                    <!-- ✅ CATEGORY FLAGS (READ ONLY) -->
+                                    <field name="is_category_a_posted" readonly="1"/>
+                                    <field name="is_category_b_posted" readonly="1"/>
+                                    <field name="state" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Failed Expenses">
+                            <field name="failed_expense_ids" force_save="1">
+                                <list>
+                                    <field name="expense_id"/>
+                                    <field name="category"/>
+                                    <field name="reason"/>
+                                </list>
+                            </field>
+                        </page>
+
+
+                    </notebook>
+
+                    <footer>
+                        <button name="action_post_batch" type="object" string="Post Batch" class="btn-primary"/>
+                    </footer>
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_expensify_batch" model="ir.actions.act_window">
+        <field name="name">Expensify Batches</field>
+        <field name="res_model">expensify.batch</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_expensify_batch_tree"/>
+        <field name="help">View all fetched batches and post them to journal entries.</field>
+    </record>
+
+    <!-- ===================== -->
+    <!-- Working Tree view     -->
+    <!-- ===================== -->
+    <record id="view_expensify_working_tree" model="ir.ui.view">
+        <field name="name">expensify.working.list</field>
+        <field name="model">expensify.working</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="partner_user_id"/>
+                <field name="journal_id"/>
+                <field name="move_id"/>
+                <field name="sync_completed"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ===================== -->
+    <!-- Working Form view     -->
+    <!-- ===================== -->
+    <record id="view_expensify_working_form" model="ir.ui.view">
+        <field name="name">expensify.working.form</field>
+        <field name="model">expensify.working</field>
+        <field name="arch" type="xml">
+            <form string="Expensify Sync">
+                <sheet>
+                    <!-- Credentials -->
+                    <group string="CREDENTIALS">
+                        <field name="name"/>
+                        <field name="partner_user_id"/>
+                        <field name="partner_user_secret" password="True"/>
+                        <field name="company_id" readonly="1" options="{'no_create': True}"/>
+                        <field name="policy_id" widget="many2many_tags" options="{'no_create': True}"/>
+                        <field name="credit_bank_id"/>
+                    </group>
+
+                    <!-- Sync Settings -->
+                    <group string="SYNC SETTINGS">
+                        <field name="sync_start_date"/>
+                        <field name="sync_end_date"/>
+                    </group>
+
+                    <!-- Accounts -->
+                    <group string="REPORT &amp; ACCOUNTS">
+                        <field name="journal_id"/>
+                        <field name="debit_account_id" invisible="1"/>
+                        <field name="credit_account_id"/>
+                    </group>
+
+                    <!-- Result -->
+                    <group string="RESULT" invisible="1">
+                        <field name="move_id" readonly="1"/>
+                        <field name="last_response_preview" readonly="1" nolabel="0"/>
+                    </group>
+
+                    <!-- Buttons -->
+                    <group>
+                        <button name="action_fetch_expensify"
+                                type="object"
+                                string="Fetch Data"
+                                class="btn-primary mx-1"/>
+                        <button name="action_create_journal_entry"
+                                type="object"
+                                string="Sync Records"
+                                invisible="1"
+                                class="btn-primary mx-1"/>
+                        <button name="action_download_excel"
+                                type="object"
+                                string="Download Excel"
+                                invisible="1"
+                                class="btn-secondary mx-1"/>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ===================== -->
+    <!-- Working Action        -->
+    <!-- ===================== -->
+    <record id="action_expensify_working" model="ir.actions.act_window">
+        <field name="name">Expensify Working</field>
+        <field name="res_model">expensify.working</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_expensify_working_tree"/>
+        <field name="help">Use this to fetch Expensify reports in batches and create journal entries.</field>
+    </record>
+
+    <!-- ===================== -->
+    <!-- Menus                 -->
+    <!-- ===================== -->
+    <menuitem id="menu_expensify_root"
+              name="Expensify"
+              sequence="50"/>
+
+    <menuitem id="menu_expensify_working"
+              name="Expensify Syncronization"
+              parent="menu_expensify_root"
+              action="action_expensify_working"
+              sequence="10"/>
+
+    <menuitem id="menu_expensify_batch"
+              name="Batches"
+              parent="menu_expensify_root"
+              action="action_expensify_batch"
+              sequence="20"/>
+
+</odoo>
